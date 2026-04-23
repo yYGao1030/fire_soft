@@ -1,0 +1,49 @@
+# EKF 融合配置
+# 融合 IMU 和 Odom 数据，输出更准确的 odom
+
+ekf_filter_node:
+    ros__parameters:
+        # 频率设置
+        frequency: 50.0
+        sensor_timeout: 0.1
+        two_d_mode: true  # 2D模式，强制Z=0
+        publish_tf: true
+        publish_acceleration: false
+
+        # 坐标系设置
+        map_frame: map
+        odom_frame: odom
+        base_link_frame: base_footprint
+        world_frame: odom  # 输出到 odom 坐标系
+
+        # 不使用绝对姿态（无GPS/磁力计）
+        odom0: /odom/raw        # STM32 原始 odom（修改 uart_node 发布到 /odom/raw）
+        odom0_config: [false, false, false,   # x, y, z 位置（不用，因为会漂移）
+                       false, false, true,    # roll, pitch, yaw 姿态（只用yaw）
+                       true,  true,  false,   # x, y, z 速度
+                       false, false, true,    # roll, pitch, yaw 角速度
+                       false, false, false]   # x, y, z 加速度
+        odom0_queue_size: 10
+        odom0_nodelay: false
+        odom0_differential: false
+        odom0_relative: false
+
+        # IMU 配置
+        imu0: /imu/data
+        imu0_config: [false, false, false,   # x, y, z 位置（IMU无位置）
+                      false, false, true,    # roll, pitch, yaw 姿态
+                      false, false, false,   # x, y, z 速度
+                      true,  true,  true,    # roll, pitch, yaw 角速度
+                      true,  true,  true]    # x, y, z 加速度
+        imu0_queue_size: 10
+        imu0_nodelay: false
+        imu0_differential: false
+        imu0_relative: true   # 相对于初始姿态
+        imu0_remove_gravitational_acceleration: true
+
+        # 初始协方差（可调整）
+        initial_state: [0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0,
+                        0.0, 0.0, 0.0]

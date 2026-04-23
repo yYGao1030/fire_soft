@@ -1,0 +1,23 @@
+# 坐标系（必须和你的小车一致）
+map_frame: "map"
+odom_frame: "odom"
+base_frame: "base_footprint"
+
+# 话题设置
+scan_topic: "/scan"
+map_topic: "/map"
+odom_topic: "/odom"
+
+# 机器人参数
+max_vel: 0.5        # 最大线速度 (m/s)
+max_acc: 1.0
+robot_radius: 0.3
+
+# 轨迹跟踪参数
+lookahead_distance: 0.5    # 前视距离 (m)
+enable_tracking: true      # 是否启用自动轨迹跟踪
+
+# 功能开关
+use_imu: false
+pub_markers: true
+visualization: true
