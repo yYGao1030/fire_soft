@@ -1,0 +1,1 @@
+这里面有状态集 火焰距离检测判定 整体规划用于完成自主无人消防车灭火 具体参考ego_palnner-ros2 里面加入了轨迹跟踪的函数串口通信32发送ROS2 imu 和odom 这里可以调用localization ROS2发送cmd_vel控制麦轮的结算数据对其CRC校验
