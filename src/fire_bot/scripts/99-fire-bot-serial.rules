@@ -1,0 +1,24 @@
+# Fire Bot 串口设备 udev 规则
+# 用途: 让雷达和 STM32 串口有固定的设备名称，避免重启后端口号变化
+#
+# 使用方法:
+# 1. 将本文件复制到 /etc/udev/rules.d/:
+#    sudo cp 99-fire-bot-serial.rules /etc/udev/rules.d/
+# 2. 重新加载 udev 规则:
+#    sudo udevadm control --reload-rules
+#    sudo udevadm trigger
+# 3. 拔插设备后，可以使用固定名称:
+#    /dev/rplidar   -> RPLIDAR 雷达
+#    /dev/stm32     -> STM32 控制板
+
+# RPLIDAR C1 (根据实际的 idVendor 和 idProduct 修改)
+# 查看设备 ID 命令: lsusb 或 udevadm info -a -n /dev/ttyUSB0
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE="0666", SYMLINK+="rplidar"
+
+# STM32 串口 (根据实际的 idVendor 和 idProduct 修改)
+# 常见 STM32 串口芯片: CP210x (idVendor=10c4, idProduct=ea60)
+#                     CH340   (idVendor=1a86, idProduct=7523)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", MODE="0666", SYMLINK+="stm32"
+
+# 通用规则: 根据设备序列号(如果有)来固定名称
+# SUBSYSTEM=="tty", ATTRS{serial}=="YOUR_SERIAL_NUMBER", MODE="0666", SYMLINK+="rplidar"
